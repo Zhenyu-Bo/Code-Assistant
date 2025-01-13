@@ -6,6 +6,7 @@ import argparse
 
 
 GDH_API_KEY = "REDACTED___________________________"
+BZY_API_KEY = "REDACTED___________________________"
 
 # 初始化通义千问API客户端
 try:
@@ -49,15 +50,18 @@ def generate_repair_prompt(function_name, function_docs, function_contents, rela
     prompt += f"### Error Function ###\nFunction Name: {function_name}\n\n"
     prompt += f"### Function Documentation ###\n{function_doc}\n\n"
     prompt += f"### Function Code ###\n{function_code}\n\n"
-    prompt += "### Related Functions and their documents ###\n"
+    prompt += "### Related Functions and their contents ###\n"
 
     for func in related_functions:
         if func in function_contents:
             prompt += f"Function: {func}\n"
-            prompt += f"{function_docs[func]}\n\n"
+            # prompt += f"{function_docs[func]}\n\n"
+            # prompt += f"{function_contents[func]}\n\n"
+            print(f"Function: {func}\n{function_docs[func]}\n\n")
 
     prompt += "### Repair Request ###\n"
-    prompt += "Please analyze the error in the above code, explain the reasons and provide a fixed version for the error function, considering its context and related functions."
+    prompt += f"Error occurs during compiling in the {function_name} function, please analyze the error in the above code, explain the reasons and provide a fixed version for the error function, considering its context and related functions."
+    # prompt += "Finally print the documents of the related functions which I have given you."
     return prompt
 
 def detect_and_fix_errors(function_name, function_docs, function_contents, related_functions, task_description):
